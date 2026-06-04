@@ -89,5 +89,13 @@ storybook-static
 # local databases
 *.sqlite
 *.sqlite3
+local.db
+/data/
+
+# uploads
+/uploads
+
+# migration sync backup
+.migration-sync-backup/
 
 .cursor

@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 课程营销平台
 
-## Getting Started
+面向课程团队的营销协作系统：统一管理课程素材、营销日历、物料生成、私域话术与公域风控，让负责人、营销、销售、项目经理在同一套流程里协同推进每一期课程。
 
-First, run the development server:
+## 能做什么
+
+- **课程负责人**：维护基础素材、确认营销日历、查看期数进展  
+- **营销人员**：按人设生成海报/朋友圈/短视频物料，管理物料库与人设  
+- **销售人员**：维护私域话术、跟进发布与转化相关素材  
+- **项目经理**：查看全部课程与当前营销阶段  
+- **运营 / 管理**：知识库与提示词、用户与角色管理  
+
+登录后从**工作台**进入在推课程，按侧栏进入对应模块即可。
+
+## 使用说明
+
+1. 使用管理员分配的**邮箱与密码**登录。  
+2. 营销、销售等角色请先在**人设管理**中确认当前使用的人设。  
+3. 进入具体课程后，按流程依次完成：基础素材 → 营销日历 → 物料生成 → 话术/风控 → 发布与复盘。  
+
+账号与权限由管理员在「用户管理」中维护，日常无需自行注册。
+
+## 本地运行（开发 / 体验）
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+mkdir -p data
+pnpm db:setup    # 建表并写入初始数据
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开：**http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+首次本地体验需配置环境变量：复制 `.env.example` 为 `.env.local` 即可（默认使用本地数据库文件，无需云服务账号）。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+常用命令：
 
-## Learn More
+| 命令 | 说明 |
+|------|------|
+| `pnpm dev` | 启动开发服务 |
+| `pnpm build` / `pnpm start` | 生产构建与启动 |
+| `pnpm db:migrate` | 仅执行数据库迁移 |
+| `pnpm db:seed` | 仅写入初始数据（已有用户时会跳过） |
 
-To learn more about Next.js, take a look at the following resources:
+上线部署（Turso 等）见 [`docs/deploy-turso.md`](docs/deploy-turso.md)。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 附录：本地初始账号（仅 `db:seed` 后可用）
 
-## Deploy on Vercel
+以下账号**仅用于本机首次初始化**，密码均为 `123456`。正式环境请由管理员创建真实账号，勿依赖下表。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| 角色 | 邮箱 |
+|------|------|
+| 课程负责人 | `owner@platform.cn` |
+| 营销人员 | `marketer@platform.cn` |
+| 销售人员 | `sales@platform.cn` |
+| 项目经理 | `pm@platform.cn` |
+| 运营人员 | `ops@platform.cn` |
+| 管理人员 | `admin@platform.cn` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+若你之前用过旧版种子数据（`*@demo.com`），请重新执行 `pnpm db:seed`（空库）或联系维护者迁移邮箱后再登录。
