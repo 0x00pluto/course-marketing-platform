@@ -9,9 +9,15 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+.pnpm-store
 
 # testing
 /coverage
+.nyc_output
+playwright-report/
+test-results/
+blob-report/
+junit.xml
 
 # next.js
 /.next/
@@ -19,19 +25,33 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
 *.pem
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+logs
+*.log
+lerna-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!.env*.example
 
 # vercel
 .vercel
@@ -39,3 +59,35 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tooling cache
+.eslintcache
+.stylelintcache
+.turbo
+.swc
+.cache
+.parcel-cache
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+
+# Storybook / docs build
+storybook-static
+
+# deploy / hosting
+.netlify
+.sentryclirc
+
+# local databases
+*.sqlite
+*.sqlite3
+
+.cursor
